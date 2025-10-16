@@ -1,0 +1,336 @@
+/* --- Global & Container Styles --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 700px;
+    box-sizing: border-box;
+}
+
+h1 {
+    text-align: center;
+    color: #007bff;
+    margin-bottom: 30px;
+    font-size: 1.8em;
+}
+
+/* --- Form Peserta Interaktif --- */
+#user-info-form {
+    background-color: #f8f9fa; 
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input[type="text"] {
+    width: 97%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+/* Efek Focus (Saat input diklik/aktif) */
+.form-group input[type="text"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+/* Styling Tombol Mulai Kuis */
+#start-quiz-btn {
+    display: block;
+    width: 100%;
+    background-color: #28a745;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 30px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+/* Efek Hover dan Active Tombol */
+#start-quiz-btn:hover {
+    background-color: #218838;
+}
+
+#start-quiz-btn:active {
+    transform: scale(0.99);
+}
+
+/* --- Tampilan Soal (Quiz Area) BARU & INTERAKTIF --- */
+
+#quiz-area {
+    display: none; /* Disembunyikan secara default */
+}
+
+.question-card {
+    padding: 25px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    background-color: #ffffff;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.question-card h3 {
+    color: #555;
+    font-size: 1em;
+    font-weight: 500;
+    margin-top: 0;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 5px;
+}
+
+.question-card p strong {
+    font-size: 1.15em;
+    line-height: 1.6;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.options label {
+    display: flex;
+    align-items: center;
+    background-color: #f9f9f9;
+    border: 2px solid #eee;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1.4;
+}
+
+/* Efek Hover pada Pilihan Jawaban */
+.options label:hover {
+    background-color: #e6f7ff; /* Latar biru muda saat di-hover */
+    border-color: #a0cfff; /* Border biru lebih jelas */
+}
+
+.options input[type="radio"],
+.options input[type="checkbox"] {
+    /* Sembunyikan input radio/checkbox bawaan */
+    display: none;
+}
+
+.options label strong {
+    font-size: 1em;
+    min-width: 20px; /* Jaga agar label A, B, C tetap rapi */
+    margin-right: 10px;
+}
+
+/* Styling Pilihan Jawaban yang Terpilih (Checked) */
+.options input:checked + strong {
+    color: #007bff; /* Warna teks pilihan yang dipilih */
+}
+
+.options input:checked + strong + span, 
+.options input:checked ~ span {
+    /* Menggunakan pseudo-elemen atau selektor adjacent untuk menata tampilan visual */
+    /* Untuk tampilan ini, kita akan menggunakan border pada label */
+}
+
+/* Styling Border Label saat Terpilih */
+.options input:checked ~ .options label {
+    border-color: #007bff; /* Border tebal biru saat terpilih */
+    background-color: #eaf6ff; /* Latar belakang sangat muda */
+}
+
+/* Solusi hack untuk styling checked state tanpa span: */
+.options input[type="radio"]:checked + strong,
+.options input[type="checkbox"]:checked + strong {
+    color: #007bff;
+    /* Tambahkan efek ke parent label menggunakan CSS lain jika memungkinkan,
+       tetapi cara paling efektif adalah melalui JS atau menggunakan selektor lebih sederhana */
+}
+
+/* Styling Label Saat Terpilih (Lebih Efektif) */
+.options input:checked ~ label {
+    border-color: #007bff;
+    background-color: #eaf6ff;
+}
+
+/* --- Navigasi & Tombol Aksi --- */
+
+#navigation-buttons {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn {
+    background-color: #6c757d;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    margin: 0 10px;
+    transition: background-color 0.2s;
+    font-weight: 600;
+}
+
+.btn:hover:not(:disabled) {
+    background-color: #5a6268;
+}
+
+.btn:disabled {
+    background-color: #adb5bd;
+    cursor: not-allowed;
+}
+
+#submit-btn {
+    background-color: #dc3545; /* Merah untuk tombol Submit (Aksi final) */
+}
+
+#submit-btn:hover:not(:disabled) {
+    background-color: #c82333;
+}
+
+
+/* --- Area Hasil (Results Area) --- */
+
+#results-area {
+    display: none; /* Disembunyikan secara default */
+    text-align: center;
+}
+
+#final-score-card {
+    background-color: #e9ecef;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#final-score {
+    font-size: 3em;
+    color: #28a745;
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+#detailed-results {
+    text-align: left;
+    margin-top: 20px;
+}
+
+.result-item {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 5px solid;
+}
+
+.correct {
+    background-color: #e6ffe6;
+    border-color: #28a745;
+}
+
+.incorrect {
+    background-color: #fff0f0;
+    border-color: #dc3545;
+}
+
+.correct-answer-text {
+    color: #28a745;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+#print-btn {
+    margin-top: 20px;
+    background-color: #007bff;
+}
+
+#print-btn:hover {
+    background-color: #0056b3;
+}
+
+/* --- Info Peserta --- */
+
+#participant-info {
+    text-align: left;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f0f8ff;
+    border-radius: 8px;
+    border: 1px solid #b3e0ff;
+    display: none; /* Disembunyikan di quiz, tampil di results */
+}
+
+#results-area #participant-info {
+    display: block;
+}
+
+/* --- Print Media Query (Penting untuk hasil cetak) --- */
+
+@media print {
+    /* ... (kode CSS lainnya tetap sama) ... */
+    
+    .result-item {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-bottom: 10px;
+        /* Tambahkan properti ini untuk memastikan latar belakang tetap ada saat dicetak */
+        -webkit-print-color-adjust: exact; /* Untuk browser berbasis Webkit (Chrome, Safari) */
+        color-adjust: exact;               /* Standar CSS */
+    }
+
+    /* Modifikasi/Tambahkan di sini: */
+    .correct {
+        background-color: #e6ffe6 !important; /* Hijau muda */
+        border-color: #28a745 !important;
+    }
+
+    .incorrect {
+        /* PASTIKAN background-color didefinisikan di sini */
+        background-color: #fff0f0 !important; /* Merah muda/salmon untuk salah */
+        border-color: #dc3545 !important;     /* Border merah */
+        
+        /* Ini yang PENTING: memaksa browser mencetak warna latar belakang */
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+    }
+    
+    .correct-answer-text {
+        font-size: 0.9em;
+        color: #28a745 !important; /* Pastikan teks jawaban benar tetap hijau */
+    }
+    
+    /* ... (kode CSS lainnya tetap sama) ... */
+}
